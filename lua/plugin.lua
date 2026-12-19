@@ -21,6 +21,11 @@ local function stay_centered(ctx)
 	if must_skip_file(ctx.cfg.skip_filetypes, vim.bo.filetype) then
 		return
 	end
+	-- skip when in terminal mode: running normal-mode commands
+	-- (e.g. `norm! zz`) from terminal mode errors out
+	if vim.api.nvim_get_mode().mode == "t" then
+		return
+	end
 
 	local line = vim.api.nvim_win_get_cursor(0)[1]
 
